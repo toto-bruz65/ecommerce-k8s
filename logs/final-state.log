@@ -1,0 +1,34 @@
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/stripe-shop-6fd9566976-d7sll   1/1     Running   0          12m
+pod/stripe-shop-6fd9566976-nd24t   1/1     Running   0          11m
+pod/stripe-shop-6fd9566976-pb5g6   1/1     Running   0          11m
+pod/vitrine-85d74cb7f6-267gn       1/1     Running   0          4h20m
+pod/vitrine-85d74cb7f6-ncpzn       1/1     Running   0          4h20m
+pod/vitrine-85d74cb7f6-ql7dv       1/1     Running   0          4h20m
+pod/wordpress-64b6c44fd9-g2wtz     1/1     Running   0          5h35m
+pod/wordpress-64b6c44fd9-l5lrr     1/1     Running   0          5h35m
+pod/wordpress-64b6c44fd9-lxxq9     1/1     Running   0          5h35m
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/stripe-shop-svc   ClusterIP   10.105.42.200   <none>        5000/TCP   4h24m
+service/vitrine-svc       ClusterIP   10.104.150.40   <none>        80/TCP     4h20m
+service/wordpress-svc     ClusterIP   10.97.103.30    <none>        80/TCP     5h35m
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/stripe-shop   3/3     3            3           4h24m
+deployment.apps/vitrine       3/3     3            3           4h20m
+deployment.apps/wordpress     3/3     3            3           5h35m
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/stripe-shop-66447dc8d9   0         0         0       131m
+replicaset.apps/stripe-shop-6b8fd9d874   0         0         0       12m
+replicaset.apps/stripe-shop-6c7d555d88   0         0         0       4h3m
+replicaset.apps/stripe-shop-6dc8d4f44f   0         0         0       4h24m
+replicaset.apps/stripe-shop-6fd9566976   3         3         3       12m
+replicaset.apps/stripe-shop-7955cb6ff    0         0         0       20m
+replicaset.apps/stripe-shop-7c7d8fbf84   0         0         0       131m
+replicaset.apps/stripe-shop-7f58bd9494   0         0         0       20m
+replicaset.apps/stripe-shop-b748d5477    0         0         0       3h58m
+replicaset.apps/stripe-shop-d8b5d9947    0         0         0       3h58m
+replicaset.apps/vitrine-85d74cb7f6       3         3         3       4h20m
+replicaset.apps/wordpress-64b6c44fd9     3         3         3       5h35m
