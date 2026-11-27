@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: stripe-shop
+  namespace: ecommerce-tb
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: stripe-shop
+
+  template:
+    metadata:
+      labels:
+        app: stripe-shop
+
+    spec:
+      containers:
+      - name: stripe-shop
+
+        image: stripe-shop:v1
+
+        imagePullPolicy: IfNotPresent
+
+        ports:
+        - containerPort: 5000
+
+        env:
+        - name: STRIPE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: stripe-secret
+              key: STRIPE_SECRET_KEY

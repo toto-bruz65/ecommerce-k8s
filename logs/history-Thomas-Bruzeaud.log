@@ -1,0 +1,500 @@
+    2  apt update && apt full-upgrade -y
+    3  ip a
+    4  nano /etc/ssh/sshd_config
+    5  systemctl restart ssh
+    6  nano /etc/network/interfaces
+    7  nano /etc/network/interfaces
+    8  halt
+    9  apt update && apt full-upgrade -y
+   10  halt
+   11  ip a
+   12  systemctl restart networking.service 
+   13  ip a
+   14  exit
+   15  hostnamectl set-hostname Master-Docker
+   16  nano /etc/hosts
+   17  nano /etc/resolv.conf 
+   18  reboot
+   19  sudo apt-get install apt-transport-https ca-certificates curl gnupg2
+   20  sudo curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+   21  sudo echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+   22  apt update && apt full-upgrade -y
+   23  apt autoremove -y
+   24  sudo apt-get install docker-ce docker-ce-cli containerd.io
+   25  sudo systemctl status docker
+   26  halt
+   27  halt
+   28  ip a
+   29  curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+   30  ping 8.8.8.8
+   31  nslookup 8.8.8.8
+   32  nano /etc/resolv.conf 
+   33  nslookup 8.8.8.8
+   34  curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+   35  ls
+   36  sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+   37  minikube start
+   38  halt
+   39  minikube start
+   40  minikube start --force
+   41  minikube start --force
+   42  minikube start --force
+   43  kubectl get po -A
+   44  minikube kubectl -- get po -A
+   45  alias kubectl="minikube kubectl --"
+   46  minikube dashboard
+   47  minikube start --force
+   48  kubectl create deployment phpmyadmin --image=phpmyadmin
+   49  apt install kubectl
+   50  kubectl create deployment phpmyadmin --image=phpmyadmin
+   51  kubectl expose deployment phpmyadmin --type=NodePort --port=80
+   52  k port-forward --address 0.0.0.0 services/phpmyadmin 30325:80
+   53  apt install k
+   54  kubectl  port-forward --address 0.0.0.0 services/phpmyadmin 30325:80
+   55  ping 8.8.8.8
+   56  ping 8.8.8.8
+   57  ping 192.168.1.254
+   58  ping 192.168.0.1
+   59  ping 192.168.0.254
+   60  ping 192.168.0.254
+   61  kubectl get nodes
+   62  kubectl cluster-info
+   63  mkdir ~/tp-k8s
+   64  cd ~/tp-k8s
+   65  nano deployment-interne.yaml
+   66  kubectl apply -f deployment-interne.yaml
+   67  kubectl get deployments
+   68  kubectl get pods -o wide
+   69  kubectl get svc
+   70  kubectl get pods -w
+   71  kubectl get pods -w
+   72  minikube service app-externe-svc --url
+   73  kubectl get svc
+   74  kubectl run test --image=busybox --rm -it -- sh
+   75  kubectl get svc
+   76  minikube service app-externe-svc --url
+   77  ls -l
+   78  kubectl apply -f deployment-externe.yaml
+   79  kubectl apply -f deployment-interne.yaml 
+   80  ls
+   81  nano deployment-externe.yaml
+   82  kubectl apply -f deployment-externe.yaml
+   83  kubectl get deploy
+   84  kubectl get svc
+   85  minikube service app-externe-svc --url
+   86  curl http://192.168.49.2:30080
+   87  ip a
+   88  kubectl port-forward service/app-externe-svc 8080:80 --address 0.0.0.0
+   89  kubectl create namespace dev
+   90  kubectl create namespace preprod
+   91  kubectl create namespace prod
+   92  kubectl get ns
+   93  ls
+   94  nano app.py
+   95  ls
+   96  rm app.py 
+   97  mkdir -p ~/tp-minikube
+   98  cd ~/tp-minikube
+   99  mkdir app-dev
+  100  mkdir app-preprod
+  101  mkdir app-prod
+  102  nano app-dev/app.py
+  103  nano app-dev/Dockerfile
+  104  nano app-preprod/app.py
+  105  cp app-dev/Dockerfile app-preprod/
+  106  nano app-prod/app.py
+  107  nano app-prod/app.py
+  108  cp app-dev/Dockerfile app-prod/
+  109  eval $(minikube docker-env)
+  110  docker info
+  111  cd ~/tp-minikube
+  112  tree
+  113  ls
+  114  docker build -t app-dev:v1 ./app-dev
+  115  export DOCKER_BUILDKIT=0
+  116  docker build -t app-dev:v1 ./app-dev
+  117  docker images | grep app
+  118  docker build -t app-preprod:v1 ./app-preprod
+  119  docker build -t app-prod:v1 ./app-prod
+  120  docker images | grep app
+  121  kubectl create namespace dev
+  122  kubectl create namespace preprod
+  123  kubectl create namespace prod
+  124  kubectl get ns
+  125  minikube image load app-dev:v1
+  126  minikube image load app-preprod:v1
+  127  minikube image load app-prod:v1
+  128  docker images
+  129  ls -l *.yaml
+  130  nano dev.yaml
+  131  nano dev.yaml
+  132  nano preprod.yaml
+  133  nano prod.yaml
+  134  nano prod.yaml
+  135  ls -l *.yaml
+  136  kubectl apply -f dev.yaml
+  137  kubectl apply -f preprod.yaml
+  138  kubectl apply -f prod.yaml
+  139  kubectl get svc -A
+  140  nano preprod.yaml
+  141  kubectl apply -f preprod.yaml
+  142  kubectl get deploy -A
+  143  kubectl get pods -n dev
+  144  kubectl get pods -n dev
+  145  kubectl get pods -n preprod
+  146  kubectl get pods -n prod
+  147  kubectl get deploy -A
+  148  kubectl get svc -A
+  149  kubectl run test --image=busybox --rm -it -- sh
+  150  curl http://192.168.49.2:30081
+  151  minikube tunnel
+  152  kubectl get svc -n prod
+  153  curl http://192.168.1.2
+  154  curl http://10.96.247.143
+  155  kubectl get pods -n prod
+  156  kubectl delete pod app-prod-789c74f78c-9wmjd -n prod
+  157  minikube tunnel
+  158  kubectl get pods -n prod -w
+  159  kubectl get pods -n prod -w
+  160  ip a
+  161  ping 8.8.8.8
+  162  ping 192.168.0.254
+  163  systemctl restart networking.service 
+  164  ip a
+  165  ip a
+  166  curl http://127.0.0.1:5000
+  167  curl -I http://127.0.0.1:5000
+  168  curl http://127.0.0.1:5000/login
+  169  kubectl create namespace tp-gateway
+  170  minikube start --force
+  171  minikube addons enable metrics-server
+  172  .kubectl create namespace tp-gateway
+  173  kubectl create namespace tp-gateway
+  174  kubectl get ns
+  175  ls
+  176  mkdir ~/tp-gateway
+  177  cd ~/tp-gateway
+  178  nano app.py
+  179  nano requirements.txt
+  180  nano Dockerfile
+  181  ls -l
+  182  docker build -t gateway-api:v1 .
+  183  docker images | grep gateway
+  184  kubectl create namespace tp-gateway
+  185  nano deployment.yaml
+  186  nano service.yaml
+  187  minikube addons enable ingress
+  188  kubectl get pods -n ingress-nginx
+  189  nano ingress.yaml
+  190  kubectl apply -f deployment.yaml
+  191  kubectl apply -f service.yaml
+  192  kubectl apply -f ingress.yaml
+  193  kubectl get pods -n ingress-nginx
+  194  kubectl get deploy -n tp-gateway
+  195  kubectl get pods -n tp-gateway
+  196  docker images | grep gateway-api
+  197  kubectl delete pod -n tp-gateway --all
+  198  kubectl get pods -n tp-gateway -w
+  199  minikube image load gateway-api:v1
+  200  minikube image ls | grep gateway
+  201  kubectl delete pod -n tp-gateway --all
+  202  kubectl get pods -n tp-gateway -w
+  203  kubectl get deploy -n tp-gateway
+  204  kubectl get svc -n tp-gateway
+  205  kubectl get ingress -n tp-gateway
+  206  kubectl port-forward svc/gateway-api-svc 8080:80 -n tp-gateway --address 0.0.0.0
+  207  cd ~
+  208  git clone https://github.com/app-generator/flask-dashboard-kit.git
+  209  cd flask-dashboard-kit
+  210  python3 -m venv venv
+  211  source venv/bin/activate
+  212  apt update
+  213  apt install -y python3-venv
+  214  apt install -y python3.13-venv
+  215  cd ~/flask-dashboard-kit
+  216  rm -rf venv
+  217  python3 -m venv venv
+  218  source venv/bin/activate
+  219  pip install --upgrade pip
+  220  pip install -r requirements.txt
+  221  python run.py
+  222  ls -la
+  223  cat Dockerfile
+  224  nano Dockerfile
+  225  cd ~/flask-dashboard-kit
+  226  docker build -t flask-dashboard:v1 .
+  227  minikube image load flask-dashboard:v1
+  228  minikube image ls | grep flask-dashboard
+  229  kubectl get deploy -n tp-gateway
+  230  nano deployment.yaml
+  231  ls
+  232  cd ..
+  233  ls
+  234  cd tp-gateway/
+  235  ls
+  236  nano deployment.yaml
+  237  cat service.yaml
+  238  nano service.yaml
+  239  cat ingress.yaml
+  240  nano ingress.yaml
+  241  cd ~/flask-dashboard-kit
+  242  docker build -t flask-dashboard:v1 .
+  243  minikube image load flask-dashboard:v1
+  244  cd ..
+  245  ls
+  246  cd tp-gateway/
+  247  kubectl apply -f deployment.yaml
+  248  kubectl apply -f service.yaml
+  249  kubectl apply -f ingress.yaml
+  250  kubectl get ingress -n tp-gateway
+  251  kubectl delete ingress gateway-api-ingress -n tp-gateway
+  252  kubectl apply -f ingress.yaml
+  253  kubectl get ingress -n tp-gateway
+  254  kubectl get pods -n tp-gateway
+  255  kubectl delete deployment gateway-api -n tp-gateway
+  256  kubectl delete service gateway-api-svc -n tp-gateway
+  257  kubectl get all -n tp-gateway
+  258  kubectl get ingress -n tp-gateway
+  259  kubectl delete ingress gateway-api-ingress -n tp-gateway
+  260  kubectl apply -f ingress.yaml
+  261  kubectl get ingress -n tp-gateway
+  262  kubectl get endpoints -n tp-gateway
+  263  kubectl port-forward svc/flask-dashboard-svc 8080:80 -n tp-gateway --address 0.0.0.0
+  264  kubectl get pods -n tp-gateway
+  265  kubectl get ingress -n tp-gateway
+  266  kubectl port-forward svc/flask-dashboard-svc 8080:80 -n tp-gateway --address 0.0.0.0
+  267  cat ~/flask-dashboard-kit/gunicorn-cfg.py
+  268  kubectl logs -n tp-gateway deployment/flask-dashboard
+  269  ls
+  270  nano deployment.yaml 
+  271  nano service.yaml 
+  272  kubectl apply -f deployment.yaml
+  273  kubectl apply -f service.yaml
+  274  kubectl rollout restart deployment flask-dashboard -n tp-gateway
+  275  kubectl get pods -n tp-gateway -w
+  276  kubectl get pods -n tp-gateway
+  277  kubectl port-forward svc/flask-dashboard-svc 8080:80 -n tp-gateway --address 0.0.0.0
+  278  kubectl get ingress -n tp-gateway
+  279  kubectl describe ingress flask-dashboard-ingress -n tp-gateway
+  280  kubectl get svc -n ingress-nginx
+  281  kubectl get ingress -A
+  282  curl http://192.168.49.2/login
+  283  curl -I http://192.168.49.2/login
+  284  ip a
+  285  ip a
+  286  ls
+  287  cd tp-Rocket_E-commerce/
+  288  ls
+  289  cd priv-rocket-ecommerce-main/
+  290  ls
+  291  kubectl create namespace preprod
+  292  cat .env
+  293  minikube status
+  294  minikube start --force
+  295  kubectl create namespace preprod
+  296  k delete preprod
+  297  kubectl get deployments -A
+  298  kubctl delete namespace preprod --force
+  299   
+  300  kubectl delete namespace preprod --force
+  301  kubectl delete namespace prod --force
+  302  kubectl delete namespace tp-gateway --force
+  303  kubectl create namespace preprod
+  304  cat .env
+  305  minikube start --force
+  306  kubectl delete namespace pre-prod --force
+  307  kubectl delete namespace preprod --force
+  308  kubectl get deployments -A
+  309  kubectl delete namespace app-externe --force
+  310  kubectl delete deplyments app-externe --force
+  311  kubectl delete deployments app-externe --force
+  312  kubectl delete deployments app-interne --force
+  313  kubectl get deployments -A
+  314  kubectl create namespace ecommerce-tp
+  315  mkdir ecommerce-tp
+  316  cd ecommerce-tp
+  317  git init
+  318  mkdir k8s
+  319  touch README.md
+  320  git add .
+  321  git commit -m "Début du projet"
+  322  mkdir k8s
+  323  mkdir docs
+  324  mkdir logs
+  325  touch README.md
+  326  git add .
+  327  git commit -m "Initialisation du projet"
+  328  ls ~/.ssh
+  329  ssh-keygen -t ed25519 -C "thomas.bruzeaud65@gmail.com"
+  330  cat ~/.ssh/id_ed25519.pub
+  331  ssh -T git@github.com
+  332* git remote add origin git@github.com:toto-bruz65/projet
+  333  git remote -v
+  334  git add .
+  335  git commit -m "Initialisation du projet"
+  336  git branch -M main
+  337  git push -u origin main
+  338  git remote add origin git@github.com:toto-bruz65/ecommerce-k8s.git
+  339  git remote -v
+  340  git add .
+  341  git commit -m "Initialisation du projet"
+  342  git branch -M main
+  343  git push -u origin main
+  344  git pull origin main --allow-unrelated-histories
+  345  git push -u origin main
+  346  git pull origin main --rebase
+  347  git push -u origin main
+  348  git log --oneline --all --graph
+  349  git pull origin main --rebase
+  350  git push -u origin main
+  351  cd ~/ecommerce-tp
+  352  mkdir apps
+  353  mkdir k8s
+  354  mkdir logs
+  355  mkdir docs
+  356  git add .
+  357  git commit -m "Ajout structure du projet"
+  358  git push
+  359  ls ~
+  360  cd 
+  361  ls
+  362  rm -r flask-dashboard-kit/
+  363  rm -r tp-gateway/
+  364  rm -r tp-k8s/
+  365  rm -r tp-minikube/
+  366  rm -r tp-Rocket_E-commerce/
+  367  ls
+  368  cd ecommerce-tp/
+  369  ls
+  370  cd ~/ecommerce-tp
+  371  mkdir k8s
+  372  kdir docs
+  373  mkdir logs
+  374  mkdir apps
+  375  git add .
+  376  git commit -m "Structure initiale du projet"
+  377  git push
+  378  cd ~/ecommerce-tp
+  379  mkdir -p apps/shop
+  380  mkdir -p apps/dashboard
+  381  mkdir -p apps/blog
+  382  mkdir -p k8s
+  383  mkdir -p logs
+  384  mkdir -p docs
+  385  git add .
+  386  git commit -m "Ajout structure projet"
+  387  git push
+  388  cd ~/ecommerce-tp/apps/shop
+  389  nano app.py
+  390  cd ~/ecommerce-tp
+  391  mkdir apps
+  392  cd apps
+  393  git clone https://github.com/app-generator/rocket-ecommerce.git
+  394  git clone https://github.com/app-generator/flask-dashboard.git
+  395  cd ~/ecommerce-tp
+  396  git add .
+  397  git commit -m "Ajout des applications Rocket Ecommerce et Flask Dashboard"
+  398  git push
+  399  cd ~/ecommerce-tp/apps
+  400  ls
+  401  cd ~/ecommerce-tp/apps/rocket-ecommerce
+  402  ls -la
+  403  find . -maxdepth 2 -type f | head -50
+  404  cat README.md
+  405  cd ~/ecommerce-tp/apps/flask-dashboard
+  406  ls -la
+  407  cd ~/ecommerce-tp/apps
+  408  rm -rf rocket-ecommerce
+  409  rm -rf flask-dashboard
+  410  ls
+  411  cd ~/ecommerce-tp
+  412  mkdir -p k8s/namespace
+  413  mkdir -p k8s/wordpress
+  414  mkdir -p k8s/mongo-express
+  415  mkdir -p k8s/shop
+  416  mkdir -p k8s/ingress
+  417  nano k8s/namespace/namespace.yaml
+  418  nano k8s/namespace/namespace.yaml
+  419  kubectl apply -f k8s/namespace/namespace.yaml
+  420  kubectl get ns
+  421  kubectl get nodes
+  422  minikube status
+  423  mkdir -p ~/ecommerce-tp/k8s/namespace
+  424  nano ~/ecommerce-tp/k8s/namespace/namespace.yaml
+  425  kubectl apply -f ~/ecommerce-tp/k8s/namespace/namespace.yaml
+  426  minikube addons enable ingress
+  427  kubectl get pods -n ingress-nginx -w
+  428  kubectl get pods -n ingress-nginx -w
+  429  kubectl get pods -n ingress-nginx
+  430  kubectl apply -f k8s/namespace/namespace.yaml
+  431  kubectl get ns
+  432  mkdir -p k8s/wordpress
+  433  nano k8s/wordpress/deployment.yaml
+  434  nano k8s/wordpress/service.yaml
+  435  kubectl apply -f k8s/wordpress/
+  436  kubectl get deploy -n ecommerce-tb
+  437  kubectl get pods -n ecommerce-tb
+  438  kubectl get deploy -n ecommerce-tb
+  439  kubectl get pods -n ecommerce-tb
+  440  kubectl get deploy -n ecommerce-tb
+  441  kubectl get pods -n ecommerce-tb
+  442  git add .
+  443  git commit -m "Déploiement WordPress 3 replicas"
+  444  git push
+  445  nano k8s/wordpress/service.yaml
+  446  kubectl apply -f k8s/wordpress/service.yaml
+  447  mkdir -p k8s/mongo-express
+  448  nano k8s/mongo-express/deployment.yaml
+  449  nano k8s/mongo-express/service.yaml
+  450  kubectl apply -f k8s/mongo-express/
+  451  kubectl get deploy -n ecommerce-tb
+  452  kubectl get deploy -n ecommerce-tb
+  453  mkdir -p ~/ecommerce-tp/apps/stripe-shop
+  454  cd ~/ecommerce-tp/apps/stripe-shop
+  455  nano app.py
+  456  Python
+  457  nano requirements.txt
+  458  nano Dockerfile
+  459  cd ~/ecommerce-tp/apps/stripe-shop
+  460  docker build -t stripe-shop:v1 .
+  461  minikube image load stripe-shop:v1
+  462  minikube image ls | grep stripe
+  463  mkdir -p ~/ecommerce-tp/k8s/shop
+  464  nano ~/ecommerce-tp/k8s/shop/secret.yaml
+  465  kubectl apply -f ~/ecommerce-tp/k8s/shop/secret.yaml
+  466  nano ~/ecommerce-tp/k8s/shop/deployment.yaml
+  467  nano ~/ecommerce-tp/k8s/shop/deployment.yaml
+  468  nano ~/ecommerce-tp/k8s/shop/deployment.yaml
+  469  nano ~/ecommerce-tp/k8s/shop/service.yaml
+  470  kubectl apply -f ~/ecommerce-tp/k8s/shop/
+  471  kubectl get deploy -n ecommerce-tb
+  472  kubectl get pods -n ecommerce-tb
+  473  kubectl get deploy -n ecommerce-tb
+  474  kubectl logs -n ecommerce-tb deployment/mongo-express
+  475  kubectl delete deployment mongo-express -n ecommerce-tb
+  476  kubectl delete service mongo-express-svc -n ecommerce-tb
+  477  mkdir -p ~/ecommerce-tp/k8s/vitrine
+  478  nano deployment.yaml
+  479  nano service.yaml
+  480  kubectl apply -f ~/ecommerce-tp/k8s/vitrine/
+  481  ls -la ~/ecommerce-tp/k8s/vitrine
+  482  nano ~/ecommerce-tp/k8s/vitrine/deployment.yaml
+  483  nano ~/ecommerce-tp/k8s/vitrine/service.yaml
+  484  ls ~/ecommerce-tp/k8s/vitrine
+  485  kubectl apply -f ~/ecommerce-tp/k8s/vitrine/
+  486  kubectl get deploy -n ecommerce-tb
+  487  kubectl get deploy -n ecommerce-tb
+  488  kubectl get svc -n ecommerce-tb
+  489  mkdir -p ~/ecommerce-tp/k8s/ingress
+  490  nano ~/ecommerce-tp/k8s/ingress/ingress.yaml
+  491  kubectl apply -f ~/ecommerce-tp/k8s/ingress/ingress.yaml
+  492  kubectl get ingress -n ecommerce-tb
+  493  history > logs/history-Thomas-Bruzeaud.log
+  494  kubectl get all -n ecommerce-tb > logs/k8s-state.log
+  495  kubectl logs deployment/stripe-shop -n ecommerce-tb > logs/stripe-shop.log
+  496  kubectl logs deployment/wordpress -n ecommerce-tb > logs/wordpress.log
+  497  git add .
+  498  git commit -m "Déploiement des 3 applications Kubernetes"
+  499  git push
+  500  mkdir -p ~/ecommerce-tp/logs
+  501  history > ~/ecommerce-tp/logs/history-Thomas-Bruzeaud.log

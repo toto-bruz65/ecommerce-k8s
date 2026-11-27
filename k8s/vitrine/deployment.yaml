@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: vitrine
+  namespace: ecommerce-tb
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: vitrine
+
+  template:
+    metadata:
+      labels:
+        app: vitrine
+
+    spec:
+      containers:
+      - name: vitrine
+        image: nginx:latest
+        ports:
+        - containerPort: 80

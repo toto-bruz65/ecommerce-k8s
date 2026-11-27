@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: stripe-shop-svc
+  namespace: ecommerce-tb
+
+spec:
+  selector:
+    app: stripe-shop
+
+  ports:
+  - port: 5000
+    targetPort: 5000
+
+  type: ClusterIP

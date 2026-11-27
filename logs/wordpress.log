@@ -1,0 +1,7 @@
+WordPress not found in /var/www/html - copying now...
+Complete! WordPress has been successfully copied to /var/www/html
+No 'wp-config.php' found in /var/www/html, but 'WORDPRESS_...' variables supplied; copying 'wp-config-docker.php' (WORDPRESS_SVC_PORT WORDPRESS_SVC_PORT_80_TCP WORDPRESS_SVC_PORT_80_TCP_ADDR WORDPRESS_SVC_PORT_80_TCP_PORT WORDPRESS_SVC_PORT_80_TCP_PROTO WORDPRESS_SVC_SERVICE_HOST WORDPRESS_SVC_SERVICE_PORT)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.244.0.23. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.244.0.23. Set the 'ServerName' directive globally to suppress this message
+[Fri Nov 27 09:40:20.881719 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.71 (Debian) PHP/8.3.37 configured -- resuming normal operations
+[Fri Nov 27 09:40:20.881783 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
