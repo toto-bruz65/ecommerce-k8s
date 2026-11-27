@@ -21,7 +21,7 @@ spec:
       containers:
       - name: stripe-shop
 
-        image: stripe-shop:v2
+        image: stripe-shop:v5
 
         imagePullPolicy: IfNotPresent
 
