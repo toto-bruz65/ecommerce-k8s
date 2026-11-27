@@ -75,6 +75,4 @@ Le dossier `logs` contient :
 
 ## Résultat
 
-Le projet permet le déploiement d'une architecture e-commerce conteneurisée avec Kubernetes, accessible depuis l'extérieur et intégrant un système de paiement Stripe pour les tests.d
-
-
+Le projet permet le déploiement d'une architecture e-commerce conteneurisée avec Kubernetes, accessible depuis l'extérieur et intégrant un système de paiement Stripe.
